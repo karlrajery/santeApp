@@ -68,7 +68,7 @@ public class MedecinServlet extends HttpServlet{
                 String msg = String.valueOf(e.getMessage()).replace("\\", "\\\\").replace("\"", "'");
                 out.print("{\"ok\":false,\"message\":\"" + msg + "\"}");
             }
-        }
+            }
             else if("D".equals(action)){
                 try{
                     int idMed = Integer.parseInt(request.getParameter("id"));

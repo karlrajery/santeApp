@@ -1,4 +1,4 @@
-<%@ page import="java.util.List , java.util.Arrays , java.util.ArrayList, model.patient , model.Specialite   " %>
+<%@ page import="java.util.List , java.util.Arrays , java.util.ArrayList, model.Medecin , model.Specialite ,model.Medecin  " %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -9,9 +9,9 @@
 </head>
 <body>
     <h1>ETU004720</h1>
-    <p><a href="/santeapp/patient?action=S">+ Nouveau patient</a></p>
-    <p><a href="/santeapp/patient">Liste des patients</a></p>
-    <%-- <form action="/santeapp/patient" method="get">
+    <p><a href="/santeapp/Medecin?action=S">+ Nouveau medecint</a></p>
+    <p><a href="/santeapp/Medecin">Liste des medecin</a></p>
+    <%-- <form action="/santeapp/Medecin" method="get">
         <input type="hidden" name="action" value="F">
         <label for="nom">Nom :</label>
         <input type="text" name="nom" id="nom" value="<%= request.getParameter("nom") != null ? request.getParameter("nom") : "" %>">
@@ -41,7 +41,7 @@
             <th>Specialites</th>
         </tr>
         <%
-            patient m = (patient) request.getAttribute("med");
+            Medecin m = (Medecin) request.getAttribute("med");
             if (m != null) {
         %>
         <tr>
@@ -88,7 +88,7 @@
         async function fetchConsultations() {
             const zone = document.getElementById("consu");
             try {
-                const response = await fetch("/santeapp/patient?action=M&patientId=" + MedId);
+                const response = await fetch("/santeapp/Medecin?action=M&MedecinId=" + MedId);
                 const data = await response.json();
                 if (!response.ok) throw new Error(data.message);
                 afficherConsultation(data);
@@ -110,7 +110,7 @@
             table.border = 1;
             table.cellPadding = 5;
             const entete = document.createElement("tr");
-            const titres = ["No", "Date", "Patient", "Diagnostic", "Etablissement"];
+            const titres = ["No", "Date", "Medecin", "Diagnostic", "Etablissement"];
             for (let j = 0; j < titres.length; j++) {
                 const th = document.createElement("th");
                 th.textContent = titres[j];
@@ -127,7 +127,7 @@
                 if (m.diagnostic) {
                     diagnostic = m.diagnostic;
                 }
-                const valeurs = [i + 1, date, m.patient.nom + " " + m.patient.prenom, diagnostic, m.etablissement.libelle];
+                const valeurs = [i + 1, date, m.Medecin.nom + " " + m.Medecin.prenom, diagnostic, m.etablissement.libelle];
                 const tr = document.createElement("tr");
                 for (let j = 0; j < valeurs.length; j++) {
                     const td = document.createElement("td");
