@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient</title>
+</head>
+<body>
+    <form id="myForm">
+        <input type="number" name="id" id="id" required>
+        <button type="submit">Valider</button>
+    </form>
+    <pre id="result"></pre>
+
+    <script>
+        async function getPatient(form) {
+            const id = new FormData(form).get("id");
+            const zone = document.getElementById("result");
+            try {
+                const response = await fetch("http://localhost:8080/santeapp/Patient?id="+id, {
+                    method: "GET",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    zone.style.color = "red";
+                    zone.textContent = data.message;
+                    return;
+                }
+                zone.style.color = "black";
+                zone.textContent =
+                    "Nom: " + data.nom + "\n" +
+                    "Prénom: " + data.prenom + "\n" +
+                    "Date de naissance: " + data.dateNaissance.split("-").reverse().join("/") + "\n" +
+                    "Lieu de naissance: " + data.lieuNaissance + "\n" +
+                    "Genre: " + data.genre + "\n" +
+                    "Contact: " + data.contact + "\n" +
+                    "CIN: " + data.cin + "\n" +
+                    "Adresse: " + (data.adresse ?? "");
+                    
+            } catch (error) {
+                zone.style.color = "red";
+                zone.textContent = "Oups ! Quelque chose s'est mal passé : " + error.message;
+            }
+        }
+
+        document.getElementById("myForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            getPatient(e.target);
+        });
+    </script>
+</body>
+</html>
