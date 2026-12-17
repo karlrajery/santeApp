@@ -6,7 +6,7 @@ SRC_DIR="src/"
 WEB_DIR="webapp"
 BUILD_DIR="build"
 LIB_DIR="lib"
-TOMCAT_WEBAPPS="/opt/lampp/htdocs/apache-tomcat-9.0.123/webapps"
+TOMCAT_WEBAPPS="/home/itu/Apache-Tomcat-9.0.118/apache-tomcat-9.0.118/webapps"
 
 # Nettoyage et création du répertoire temporaire
 rm -rf $BUILD_DIR

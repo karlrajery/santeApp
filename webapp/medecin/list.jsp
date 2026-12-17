@@ -57,7 +57,7 @@
                     if (m.getSpe() != null) {
                         for (Specialite s : m.getSpe()) {
                 %>
-                    <%= s.getLibelle() %> , <%= %><br>
+                    <%= s.getLibelle() %><br>
                 <%
                         }
                     }

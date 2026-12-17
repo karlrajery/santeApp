@@ -19,6 +19,8 @@ public class Patient {
     private int contact ; 
     private long cin ;
     private String adresse ;
+    private List<Consultation> consultations ;
+
 
     public Patient(){}
 
@@ -103,26 +105,31 @@ public class Patient {
     public void setAdresse(String adresse) {
         this.adresse = adresse;
     }
+    public List<Consultation> getConsultations(){
+        return this.consultations;
+    }
+    public void setConsultations(List<Consultation> consu){
+        this.consultations = consu;
+    }
 
     public void save() throws Exception{
         Connection   conn = null;
         PreparedStatement p = null;
-        String sql = "insert into t_patient (id,nom,prenom,naissance_date,lieu_naissance,genre,contact,cin,adresse) "
-        + "values (? ,?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "insert into t_patient (nom,prenom,naissance_date,lieu_naissance,genre,contact,cin,adresse) "
+        + "values (?, ?, ?, ?, ?, ?, ?, ?)";
 
         try {
             conn = UtilDb.getConn();
             conn.setAutoCommit(false);
             p = conn.prepareStatement(sql);
-            p.setInt(1, findAll().size()+1);
-            p.setString(2, this.getNom());
-            p.setString(3, this.getPrenom());
-            p.setDate(4, new java.sql.Date(this.getDatenaissance().getTime()));
-            p.setString(5, this.getLieuNaissance());
-            p.setString(6,this.getGenre());
-            p.setInt(7,this.getContact());
-            p.setLong(8,this.getCin());
-            p.setString(9,this.getAdresse());
+            p.setString(1, this.getNom());
+            p.setString(2, this.getPrenom());
+            p.setDate(3, new java.sql.Date(this.getDatenaissance().getTime()));
+            p.setString(4, this.getLieuNaissance());
+            p.setString(5,this.getGenre());
+            p.setInt(6,this.getContact());
+            p.setLong(7,this.getCin());
+            p.setString(8,this.getAdresse());
             p.executeUpdate();
             conn.commit();
         } catch (Exception e) {
@@ -188,19 +195,14 @@ public class Patient {
     public void remove() throws Exception{
         Connection conn = null;
         PreparedStatement p = null;
-        PreparedStatement ps = null;
         String sql = "delete from t_patient where id = ?";
-        String sqlTwo = "update t_patient set id = id - 1 where id > ?";
 
         try {
             conn = UtilDb.getConn();
             conn.setAutoCommit(false);
             p = conn.prepareStatement(sql);
-            ps = conn.prepareStatement(sqlTwo);
             p.setInt(1, getId());
-            ps.setInt(1, getId());
             p.executeUpdate();
-            ps.executeUpdate(); 
             conn.commit();
         } catch (Exception e) {
             try {

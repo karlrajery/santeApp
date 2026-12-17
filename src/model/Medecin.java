@@ -62,6 +62,7 @@ public class Medecin {
     }
 
     public Medecin(){}
+    
     public Medecin(int id){
         this.setId(id);
     }
@@ -180,7 +181,7 @@ public class Medecin {
     }
 
 
-    public static List<Medecin> findWithFiltre(FiltreMedecin f) throws Exception {
+    public static List<Medecin> findWithFilter(FiltreMedecin f) throws Exception {
         List<Medecin> liste = new ArrayList<>();
         String sql = "SELECT m.* FROM t_medecin m WHERE 1=1 ";
         List<Object> params = new ArrayList<>();

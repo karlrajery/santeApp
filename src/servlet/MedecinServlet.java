@@ -37,7 +37,7 @@ public class MedecinServlet extends HttpServlet{
                         }
                     }
                     request.setAttribute("listeSpe", Specialite.findAll());
-                    request.setAttribute("listeMed", Medecin.findWithFiltre(new FiltreMedecin(nom,spe)));
+                    request.setAttribute("listeMed", Medecin.findWithFilter(new FiltreMedecin(nom,spe)));
                     request.getRequestDispatcher("/medecin/list.jsp").forward(request, response);
                 } catch (Exception e) {
                     throw new ServletException("Erreur findWithFiltre : " + e.getMessage());
@@ -81,7 +81,7 @@ public class MedecinServlet extends HttpServlet{
             med.save();
         response.sendRedirect("/santeapp/Medecin?action=F");
         } catch (Exception e) {
-            throw new ServletException("Erreur save : " + e.getMessage());
+            throw new ServletException("Erreur save : " + e.getMessage(),e);
         }
     }
 }

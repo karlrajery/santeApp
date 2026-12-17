@@ -3,68 +3,72 @@ package testMain;
 
 import model.*;
 
+import java.util.Date;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
-    // public static void main(String[] args) {
-    //     Specialite spe1 = new Specialite("Dermatologue");
-    //     Specialite spe2 = new Specialite("Chirugie generele");
-    //     Specialite spe3 = new Specialite("Ophtalmologue");
-    //     // Specialite spe4 = new Specialite("Cardiologue");
-    //     // Specialite spe5 = new Specialite("Cancerologie");
-    //     // Specialite spe6 = new Specialite("Urologie");
-    //     // Specialite spe7 = new Specialite("Rhumatologie");
-    //     // Specialite spe8 = new Specialite("Virologie");
-    //     List<Specialite> spe = new ArrayList<>();
-    //     spe.add(spe1);
-    //     spe.add(spe2);
-    //     spe.add(spe3);
-    //     Medecin med = new Medecin("Amboara", "Manuel", "F", new Date(108,12,12), "Betongolo",spe);
-    //     try {
-    //         // spe1.save();
-    //         // spe2.save();
-    //         // spe3.save();
-    //         // spe4.save();
-    //         // spe5.save();
-    //         // spe6.save();
-    //         // spe7.save();
-    //         // spe8.save();
-    //         med.save();
-    //         // List<Specialite> spe = Specialite.findAll();
-    //         // for(int i=0;i<spe.size();i++){
-    //         //     spe.get(i).afficher();
-    //         // }
-    //     } catch (Exception e) {
-    //         e.printStackTrace();
-    //     }
-    // }
+    public static void main(String[] args){
+        Specialite specialite = new Specialite();
+        specialite.setId(10);
+        specialite.setLibelle("Cardiologie");
 
-    public static void main(String[] args) {
-    try {
-        // 1. À faire UNE SEule fois (sinon doublons), puis commenter
-        // new Specialite("Cancerologue").save();
-        // new Specialite("Chirurgie plastique").save();
-        // new Specialite("Virologue").save();
+        List<Specialite> specialites = new ArrayList<>();
+        specialites.add(specialite);
 
-        // 2. Récupérer les spécialités de la base (avec leurs vrais id)
-        List<Specialite> toutes = Specialite.findAll();
+        EtablissementMedical etablissement = new EtablissementMedical();
+        etablissement.setId(1);
+        try {
+            etablissement.findById();
+        } catch (Exception e) {
+            System.out.println("Erreur lors de la récupération de l'établissement : " + e.getMessage());
+            e.printStackTrace();
+        }
 
-        // 3. Créer le médecin et lui ajouter des spécialités existantes
-        Medecin med = new Medecin("Peter", "Netanyahou", "M",
-                java.sql.Date.valueOf("1985-03-10"), "Fiadanamange", new ArrayList<>());
-        med.add(toutes.get(1));
-        med.add(toutes.get(3));
-        med.save();
-        med.afficher();
+        Medecin medecin = new Medecin();
+        medecin.setId(1);
+        medecin.setNom("Walker");
+        medecin.setPrenom("John");
+        medecin.setSpe(specialites);   
+        medecin.setGenre("F");
+        medecin.setDateNaissance(new Date("1980/05/15"));
+        medecin.setLieuNaissance("New York");
 
-        // 4. Vérifier
-        // Medecin m = new Medecin(med.getId()).findById();
-        // for (Specialite s : m.getSpe()) {
-        //     s.afficher();
-        // }
-    } catch (Exception e) {
-        e.printStackTrace();
+        Patient patient = new Patient();
+        patient.setId(1);
+        patient.setNom("Doe");
+        patient.setPrenom("Jane");  
+        patient.setDatenaissance(new Date("1990/08/20"));
+        patient.setLieuNaissance("Los Angeles");
+        patient.setGenre("F");
+        patient.setContact(123456789);
+        patient.setCin(987654321);
+        patient.setAdresse("123 Main St, Los Angeles, CA");
+
+        Consultation consultation = new Consultation();
+        consultation.setMedecin(medecin);
+        consultation.setPatient(patient);
+        consultation.setEtablissement(etablissement);
+        consultation.setDateConsultation(new java.util.Date());
+        consultation.setPoids(70.5);
+        consultation.setTemperatures(36.5);
+        consultation.setTensionSystolique(120);
+        consultation.setTensionDiastolique(80);
+        consultation.setSymptomes("Douleur thoracique");
+        consultation.setDiagnostic("Angine de poitrine");
+        consultation.setBattementCoeur(88);
+
+        try {
+            specialite.save();
+            medecin.save();
+            patient.save();
+            consultation.save();
+            System.out.println("Consultation enregistrée avec succès !");
+        } catch (Exception e) {
+            System.out.println("Erreur lors de l'enregistrement de la consultation : " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }
-}
+
