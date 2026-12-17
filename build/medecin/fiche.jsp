@@ -1,4 +1,4 @@
-<%@ page import="java.util.List , java.util.Arrays , java.util.ArrayList, model.Medecin , model.Specialite ,model.Medecin  " %>
+<%@ page import="java.util.List , java.util.Arrays , java.util.ArrayList, model.Medecin , model.Specialite ,model.Patient  " %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -56,7 +56,7 @@
                     if (m.getSpe() != null) {
                         for (Specialite s : m.getSpe()) {
                 %>
-                    <%= m.getLibelle() %><br>
+                    <%= s.getLibelle() %><br>
                 <%
                         }
                     }
@@ -110,7 +110,7 @@
             table.border = 1;
             table.cellPadding = 5;
             const entete = document.createElement("tr");
-            const titres = ["No", "Date", "Medecin", "Diagnostic", "Etablissement"];
+            const titres = ["No", "Date", "Patient", "Diagnostic", "Etablissement"];
             for (let j = 0; j < titres.length; j++) {
                 const th = document.createElement("th");
                 th.textContent = titres[j];
@@ -127,7 +127,7 @@
                 if (m.diagnostic) {
                     diagnostic = m.diagnostic;
                 }
-                const valeurs = [i + 1, date, m.Medecin.nom + " " + m.Medecin.prenom, diagnostic, m.etablissement.libelle];
+                const valeurs = [i + 1, date, m.patient.nom + " " + m.patient.prenom, diagnostic, m.etablissement.libelle];
                 const tr = document.createElement("tr");
                 for (let j = 0; j < valeurs.length; j++) {
                     const td = document.createElement("td");
