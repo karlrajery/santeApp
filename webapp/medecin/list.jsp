@@ -39,6 +39,7 @@
             <th>Date de naissance</th>
             <th>Lieu de naissance</th>
             <th>Specialites</th>
+            <th>Action</th>
         </tr>
         <%
             List<Medecin> liste = (List<Medecin>) request.getAttribute("listeMed");
@@ -63,6 +64,7 @@
                     }
                 %>
             </td>
+            <td><a href="/santeapp/Medecin?id=<%= m.getId() %>&action=D">Voir fiche</a></td>
         </tr>
         <%
                 }

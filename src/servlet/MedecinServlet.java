@@ -1,17 +1,23 @@
 package servlet;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
 import java.util.ArrayList;
 import java.util.List;
 
 import model.Specialite;
 import model.Medecin;
+import model.Patient;
+import model.Consultation;
 import model.FiltreMedecin;
 
 public class MedecinServlet extends HttpServlet{
@@ -41,6 +47,38 @@ public class MedecinServlet extends HttpServlet{
                     request.getRequestDispatcher("/medecin/list.jsp").forward(request, response);
                 } catch (Exception e) {
                     throw new ServletException("Erreur findWithFiltre : " + e.getMessage());
+                }
+            }
+            else if("M".equals(action)){
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+            PrintWriter out = response.getWriter();
+            try {
+                Medecin med = new Medecin();
+                int medId = Integer.parseInt(request.getParameter("MedecinId"));
+                med.setId(medId);
+
+                Gson g = new GsonBuilder().setDateFormat("yyyy-MM-dd").create();
+                List<Consultation> consultations = new ArrayList<>();
+                consultations = Consultation.findByMedecin(med);
+                
+                out.print(g.toJson(consultations));
+            } catch (Exception e) {
+                response.setStatus(400);
+                String msg = String.valueOf(e.getMessage()).replace("\\", "\\\\").replace("\"", "'");
+                out.print("{\"ok\":false,\"message\":\"" + msg + "\"}");
+            }
+        }
+            else if("D".equals(action)){
+                try{
+                    int idMed = Integer.parseInt(request.getParameter("id"));
+                    Medecin med = new Medecin();
+                    med.setId(idMed);
+                    request.setAttribute("med", med.findById());
+                    request.getRequestDispatcher("/medecin/fiche.jsp").forward(request, response);
+                    
+                } catch (Exception e) {
+                    throw new ServletException("Erreur findById : " + e.getMessage());
                 }
             }
             else{

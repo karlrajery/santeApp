@@ -167,11 +167,11 @@ public class Consultation {
     public Consultation findById() throws Exception{
         Consultation c = new Consultation();
                 String sql = "SELECT c.*, m.nom AS med_nom, m.prenom AS med_prenom, p.nom AS pat_nom, p.prenom AS pat_prenom, e.libelle AS etab_libelle "
-                   + "FROM t_consultation c "
-                   + "JOIN t_medecin m ON m.id = c.id_medecin "
-                   + "JOIN t_patient p ON p.id = c.id_patient "
-                   + "JOIN etablissement_medical e ON e.id = c.id_etablissement "
-                   + "WHERE c.id = ? ";
+                    + "FROM t_consultation c "
+                    + "JOIN t_medecin m ON m.id = c.id_medecin "
+                    + "JOIN t_patient p ON p.id = c.id_patient "
+                    + "JOIN etablissement_medical e ON e.id = c.id_etablissement "
+                    + "WHERE c.id = ? ";
         try (Connection conn = UtilDb.getConn();
                 PreparedStatement ps = conn.prepareStatement(sql)){
                     ps.setInt(1, getId());
@@ -209,12 +209,12 @@ public class Consultation {
     public static List<Consultation> findByPatient(Patient pat) throws Exception {
         List<Consultation> liste = new ArrayList<>();
         String sql = "SELECT c.*, m.nom AS med_nom, m.prenom AS med_prenom, e.libelle AS etab_libelle "
-                   + "FROM t_consultation c "
-                   + "JOIN t_medecin m ON m.id = c.id_medecin "
-                   + "JOIN etablissement_medical e ON e.id = c.id_etablissement "
-                   + "WHERE c.id_patient = ? ORDER BY c.date_consultation DESC";
+                    + "FROM t_consultation c "
+                    + "JOIN t_medecin m ON m.id = c.id_medecin "
+                    + "JOIN etablissement_medical e ON e.id = c.id_etablissement "
+                    + "WHERE c.id_patient = ? ORDER BY c.date_consultation DESC";
         try (Connection conn = UtilDb.getConn();
-             PreparedStatement p = conn.prepareStatement(sql)) {
+            PreparedStatement p = conn.prepareStatement(sql)) {
             p.setInt(1, pat.getId());
             try (ResultSet rs = p.executeQuery()) {
                 while (rs.next()) {
@@ -242,6 +242,7 @@ public class Consultation {
         return liste;
     }
 
+
     public void findByPatient() throws Exception{
         try{
             getPatient().setConsultations(Consultation.findByPatient(getPatient()));
@@ -250,16 +251,53 @@ public class Consultation {
             throw e;
         }
     }
+
+    public static List<Consultation> findByMedecin(Medecin med) throws Exception{
+        List<Consultation> liste = new ArrayList<>();
+                    String sql = "SELECT c.*, p.nom AS pat_nom, p.prenom AS pat_prenom, e.libelle AS etab_libelle "
+                    + "FROM t_consultation c "
+                    + "JOIN t_medecin m ON m.id = c.id_medecin "
+                    + "JOIN t_patient p ON p.id = c.id_patient "
+                    + "JOIN etablissement_medical e ON e.id = c.id_etablissement "
+                    + "WHERE c.id_medecin = ? ORDER BY c.date_consultation DESC";
+        try (Connection conn = UtilDb.getConn();
+            PreparedStatement p = conn.prepareStatement(sql)) {
+            p.setInt(1, med.getId());
+            try (ResultSet rs = p.executeQuery()) {
+                while (rs.next()) {
+                    Patient pat = new Patient(rs.getInt("id_patient"));
+                    pat.setNom(rs.getString("pat_nom"));
+                    pat.setPrenom(rs.getString("pat_prenom"));
+
+                    Consultation c = new Consultation();
+                    c.setId(rs.getInt("id"));
+                    c.setPatient(pat);
+                    c.setEtablissement(new EtablissementMedical(
+                            rs.getInt("id_etablissement"), rs.getString("etab_libelle")));
+                    c.setDateConsultation(rs.getDate("date_consultation"));
+                    c.setPoids(rs.getDouble("poids"));
+                    c.setTensionSystolique(rs.getInt("tension_systolique"));
+                    c.setTensionDiastolique(rs.getInt("tension_diatoliaue"));
+                    c.setSymptomes(rs.getString("symptomes"));
+                    c.setDiagnostic(rs.getString("diagnostic"));
+                    c.setBattementCoeur(rs.getDouble("battement_coeur"));
+                    c.setTemperatures(rs.getDouble("temperature"));
+                    liste.add(c);
+                }
+            }
+        }
+        return liste;
+    }
     
     public static List<Consultation> findAllWithFiltre(FiltreConsultation f) throws Exception{
         List<Consultation> liste = new ArrayList<>();
         List<Object> listObject = new ArrayList<>();
         String sql = "SELECT c.*, m.nom AS med_nom, m.prenom AS med_prenom, p.nom AS pat_nom, p.prenom AS pat_prenom, e.libelle AS etab_libelle "
-                   + "FROM t_consultation c "
-                   + "JOIN t_medecin m ON m.id = c.id_medecin "
-                   + "JOIN t_patient p ON p.id = c.id_patient "
-                   + "JOIN etablissement_medical e ON e.id = c.id_etablissement "
-                   + "WHERE 1=1 ";
+                    + "FROM t_consultation c "
+                    + "JOIN t_medecin m ON m.id = c.id_medecin "
+                    + "JOIN t_patient p ON p.id = c.id_patient "
+                    + "JOIN etablissement_medical e ON e.id = c.id_etablissement "
+                    + "WHERE 1=1 ";
 
         if(f.getPatient() != null && f.getPatient().getId() > 0){
             sql = sql + " AND c.id_patient = ? ";
