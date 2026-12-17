@@ -94,6 +94,15 @@ public class Specialite {
         }
     }
 
+    public static void saveMedecinSpecialite(int idMed,int idSpe , Connection conn)throws Exception{
+        String sqlSpe = "insert into medecin_specialite (id_medecin,id_specialite) values (?,?)";
+        try (PreparedStatement ps = conn.prepareStatement(sqlSpe)) {
+            ps.setInt(2,idSpe);
+            ps.setInt(1,idMed);
+            ps.execute();
+        }
+    }
+
 
     public void add(Medecin m){
         if(this.med == null){

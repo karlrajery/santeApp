@@ -111,7 +111,6 @@ public class Medecin {
     public void save() throws Exception{
         String sql = "insert into t_medecin (nom,prenom,genre,date_naissance,lieu_naissance) "
         + "values (?,?,?,?,?)";
-        String sqlSpe = "insert into medecin_specialite (id_medecin,id_specialite) values (?,?)";
         try (Connection conn = UtilDb.getConn()) {
             conn.setAutoCommit(false);
             try {
@@ -132,13 +131,8 @@ public class Medecin {
                 }
                 this.setId(idMedecin);
                 if(this.getSpe() != null){
-                    try (PreparedStatement ps = conn.prepareStatement(sqlSpe)) {
                         for(Specialite s : this.getSpe()){
-                            ps.setInt(1,idMedecin);
-                            ps.setInt(2,s.getId());
-                            ps.addBatch();
-                        }
-                        ps.executeBatch();
+                            Specialite.saveMedecinSpecialite(idMedecin,s.getId(), conn);
                     }
                 }
                 conn.commit();

@@ -16,17 +16,17 @@
         <label for="nom">Nom :</label>
         <input type="text" name="nom" id="nom" value="<%= request.getParameter("nom") != null ? request.getParameter("nom") : "" %>">
         <br>
-        <label for="spe">Specialites :</label>
-        <select name="spe" id="spe" multiple>
+        <span>Specialites :</span>
             <%
                 List<Specialite> listSpe = (List<Specialite>) request.getAttribute("listeSpe");
                 List<String> sel = request.getParameterValues("spe") != null
                     ? Arrays.asList(request.getParameterValues("spe")) : new ArrayList<String>();
                 for (Specialite s : listSpe) {
             %>
-                <option value="<%= s.getId() %>" <%= sel.contains(String.valueOf(s.getId())) ? "selected" : "" %>><%= s.getLibelle() %></option>
+            <label for="">
+                <input type="checkbox" name="spe" value="<%= s.getId() %>" <%= sel.contains(String.valueOf(s.getId())) ? "checked" :  "" %>><%= s.getLibelle()%>
+            </label>
             <% } %>
-        </select>
         <br>
         <input type="submit" value="Filtrer">
     </form>
