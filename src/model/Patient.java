@@ -16,8 +16,8 @@ public class Patient {
     private Date dateNaissance ;
     private String lieuNaissance ;
     private String genre ;
-    private int contact ; 
-    private long cin ;
+    private Long contact ; 
+    private Long cin ;
     private String adresse ;
     private List<Consultation> consultations ;
 
@@ -28,7 +28,7 @@ public class Patient {
         this.setId(id);
     }
 
-    public Patient(String nom,String prenom, Date day, String lieu,String g,int contact,long cin,String adresse){
+    public Patient(String nom,String prenom, Date day, String lieu,String g,Long contact,Long cin,String adresse){
         this.setNom(nom);
         this.setPrenom(prenom);
         this.setDatenaissance(day);
@@ -39,7 +39,7 @@ public class Patient {
         this.setAdresse(adresse);
     }
 
-    public Patient(int id,String nom,String prenom, Date day, String lieu,String g,int contact,long cin,String adresse){
+    public Patient(int id,String nom,String prenom, Date day, String lieu,String g,Long contact,Long cin,String adresse){
         this.setId(id);
         this.setNom(nom);
         this.setPrenom(prenom);
@@ -87,16 +87,16 @@ public class Patient {
     public void setGenre(String genre) {
         this.genre = genre;
     }
-    public int getContact() {
+    public Long getContact() {
         return this.contact;
     }
-    public void setContact(int contact) {
+    public void setContact(Long contact) {
         this.contact = contact;
     }
-    public long getCin() {
+    public Long getCin() {
         return this.cin;
     }
-    public void setCin(long cin) {
+    public void setCin(Long cin) {
         this.cin = cin;
     }
     public String getAdresse() {
@@ -127,8 +127,16 @@ public class Patient {
             p.setDate(3, new java.sql.Date(this.getDatenaissance().getTime()));
             p.setString(4, this.getLieuNaissance());
             p.setString(5,this.getGenre());
-            p.setInt(6,this.getContact());
-            p.setLong(7,this.getCin());
+            if (this.getContact() == null) {
+                p.setNull(6, java.sql.Types.BIGINT);
+            } else {
+                p.setLong(6, this.getContact());
+            }
+            if (this.getCin() == null) {
+                p.setNull(7, java.sql.Types.BIGINT);
+            } else {
+                p.setLong(7, this.getCin());
+            }
             p.setString(8,this.getAdresse());
             p.executeUpdate();
             conn.commit();
@@ -169,8 +177,16 @@ public class Patient {
             ps = conn.prepareStatement(sql);
             try(ResultSet rs = ps.executeQuery()){
                 while (rs.next()) {
+                    Long contact = rs.getLong("contact");
+                    if (rs.wasNull()) {
+                        contact = null;
+                    }
+                    Long cin = rs.getLong("cin");
+                    if (rs.wasNull()) {
+                        cin = null;
+                    }
                     liste.add(new Patient(rs.getInt("id"),rs.getString("nom"),rs.getString("prenom"),rs.getDate("naissance_date"),
-                    rs.getString("lieu_naissance"),rs.getString("genre"),rs.getInt("contact"),rs.getLong("cin"),rs.getString("adresse")));
+                    rs.getString("lieu_naissance"),rs.getString("genre"),contact,cin,rs.getString("adresse")));
                 }
             }
         } catch (Exception e) {
@@ -242,8 +258,16 @@ public class Patient {
             ps.setInt(1, getId());
             try(ResultSet rs = ps.executeQuery()){
                 while (rs.next()) {
+                    Long contact = rs.getLong("contact");
+                    if (rs.wasNull()) {
+                        contact = null;
+                    }
+                    Long cin = rs.getLong("cin");
+                    if (rs.wasNull()) {
+                        cin = null;
+                    }
                     p = new Patient(rs.getInt("id"),rs.getString("nom"),rs.getString("prenom"),rs.getDate("naissance_date"),
-                        rs.getString("lieu_naissance"),rs.getString("genre"),rs.getInt("contact"),rs.getLong("cin"),rs.getString("adresse"));
+                        rs.getString("lieu_naissance"),rs.getString("genre"),contact,cin,rs.getString("adresse"));
                 }
             }
         } catch (Exception e) {

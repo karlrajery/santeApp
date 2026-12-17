@@ -42,8 +42,8 @@ public class Main {
         patient.setDatenaissance(new Date("1990/08/20"));
         patient.setLieuNaissance("Los Angeles");
         patient.setGenre("F");
-        patient.setContact(123456789);
-        patient.setCin(987654321);
+        patient.setContact(123456789L);
+        patient.setCin(987654321L);
         patient.setAdresse("123 Main St, Los Angeles, CA");
 
         Consultation consultation = new Consultation();

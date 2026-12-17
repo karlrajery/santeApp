@@ -2,7 +2,7 @@
 <%@ page import="model.*" %>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
 <body>
     <h1>ETU004720</h1>
     <h2>Fiche de la consultation</h2>
-    <p><a href="/santeapp/Consultation">Retour à la liste</a></p>
+    <p><a href="/santeapp/Consultation">Retour a la liste</a></p>
     <%
         Consultation c = (Consultation) request.getAttribute("consu");
         if (c != null && c.getPatient() != null) {

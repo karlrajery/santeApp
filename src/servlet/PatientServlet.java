@@ -69,31 +69,78 @@
         protected void doPost(HttpServletRequest request, HttpServletResponse response)
                 throws ServletException, IOException {
             request.setCharacterEncoding("UTF-8");
-            response.setContentType("application/json");
-            response.setCharacterEncoding("UTF-8");
-            PrintWriter out = response.getWriter();
 
-            try {
-                if ("D".equals(request.getParameter("action"))) {
+            if ("D".equals(request.getParameter("action"))) {
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+                PrintWriter out = response.getWriter();
+                try {
                     int id = Integer.parseInt(request.getParameter("id"));
                     new Patient(id).remove();
-                } else {
-                    String nom = request.getParameter("nom");
-                    String prenom = request.getParameter("prenom");
-                    Date dateNaissance = new SimpleDateFormat("yyyy-MM-dd")
-                            .parse(request.getParameter("dateNaissance"));
-                    String lieu = request.getParameter("lieuNaissance");
-                    String genre = request.getParameter("genre");
-                    int contact = Integer.parseInt(request.getParameter("contact"));
-                    long cin = Long.parseLong(request.getParameter("cin"));
-                    String adresse = request.getParameter("adresse");
-                    new Patient(nom, prenom, dateNaissance, lieu, genre, contact, cin, adresse).save();
+                    out.print("{\"ok\":true}");
+                } catch (Exception e) {
+                    response.setStatus(400);
+                    String msg = String.valueOf(e.getMessage()).replace("\\", "\\\\").replace("\"", "'");
+                    out.print("{\"ok\":false,\"message\":\"" + msg + "\"}");
                 }
-                out.print("{\"ok\":true}");
+                return;
+            }
+
+            try {
+                String nom = request.getParameter("nom");
+                String prenom = request.getParameter("prenom");
+                SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+                format.setLenient(false);
+                Date dateNaissance = format.parse(request.getParameter("dateNaissance"));
+                String lieu = request.getParameter("lieuNaissance");
+                String genre = request.getParameter("genre");
+                String adresse = request.getParameter("adresse");
+
+                String contactTexte = request.getParameter("contact");
+                if (contactTexte == null) {
+                    contactTexte = "";
+                }
+                contactTexte = contactTexte.replaceAll("\\s+", "");
+                String cinTexte = request.getParameter("cin");
+                if (cinTexte == null) {
+                    cinTexte = "";
+                }
+                cinTexte = cinTexte.replaceAll("\\s+", "");
+                if (!contactTexte.matches("\\d{0,18}")) {
+                    throw new IllegalArgumentException("Le contact doit contenir uniquement des chiffres (18 maximum).");
+                }
+                if (!cinTexte.matches("\\d{0,18}")) {
+                    throw new IllegalArgumentException("Le CIN doit contenir uniquement des chiffres (18 maximum).");
+                }
+                Long contact = null;
+                if (!contactTexte.isEmpty()) {
+                    contact = Long.valueOf(contactTexte);
+                }
+                Long cin = null;
+                if (!cinTexte.isEmpty()) {
+                    cin = Long.valueOf(cinTexte);
+                }
+
+                if (dateNaissance.after(new Date())) {
+                    throw new IllegalArgumentException("La date de naissance est dans le futur.");
+                }
+                boolean majeur = java.time.Period.between(
+                        new java.sql.Date(dateNaissance.getTime()).toLocalDate(),
+                        java.time.LocalDate.now()).getYears() >= 18;
+                if (majeur && (contact == null || cin == null)) {
+                    throw new IllegalArgumentException(
+                        "Le contact et le CIN sont obligatoires pour un patient majeur (18 ans ou plus).");
+                }
+
+                new Patient(nom, prenom, dateNaissance, lieu, genre, contact, cin, adresse).save();
+                response.sendRedirect(request.getContextPath() + "/Patient");
             } catch (Exception e) {
-                response.setStatus(400);
-                String msg = String.valueOf(e.getMessage()).replace("\\", "\\\\").replace("\"", "'");
-                out.print("{\"ok\":false,\"message\":\"" + msg + "\"}");
+                String message = e.getMessage();
+                if (message == null) {
+                    message = e.toString();
+                }
+                request.setAttribute("erreur", message);
+                request.getRequestDispatcher("/patient/form.jsp").forward(request, response);
             }
         }
     }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,7 +33,7 @@
                 zone.style.color = "black";
                 zone.textContent =
                     "Nom: " + data.nom + "\n" +
-                    "Prénom: " + data.prenom + "\n" +
+                    "Prenom: " + data.prenom + "\n" +
                     "Date de naissance: " + data.dateNaissance.split("-").reverse().join("/") + "\n" +
                     "Lieu de naissance: " + data.lieuNaissance + "\n" +
                     "Genre: " + data.genre + "\n" +
@@ -43,7 +43,7 @@
                     
             } catch (error) {
                 zone.style.color = "red";
-                zone.textContent = "Oups ! Quelque chose s'est mal passé : " + error.message;
+                zone.textContent = "Oups ! Quelque chose s'est mal passe : " + error.message;
             }
         }
 

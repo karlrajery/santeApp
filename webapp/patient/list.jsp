@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List, model.Patient" %>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
         <tr>
             <th>Id</th>
             <th>Nom</th>
-            <th>Prénom</th>
+            <th>Prenom</th>
             <%-- <th>Date de naissance</th> --%>
             <%-- <th>Lieu de naissance</th> --%>
             <%-- <th>Genre</th> --%>
@@ -73,7 +73,7 @@
                     afficherErreur(form, data.message);
                 }
             } catch (error) {
-                afficherErreur(form, "Oups ! Quelque chose s'est mal passé : " + error.message);
+                afficherErreur(form, "Oups ! Quelque chose s'est mal passe : " + error.message);
             }
         }
 
