@@ -56,6 +56,8 @@
         <button type="button" id="btnConsu">Voir les consultations</button>
     </div>
     <div id="consu"></div>
+    <div id="qr"></div>
+    <div id="qrUrl"></div>
 
     <%
         int idPatient = 0;
@@ -63,6 +65,7 @@
             idPatient = p.getId();
         }
     %>
+    <script src="/santeapp/js/qrcode.js"></script>
     <script>
         const patientId = <%= idPatient %>;
 
@@ -121,6 +124,15 @@
         }
 
         document.getElementById("btnConsu").addEventListener("click", fetchConsultations);
+
+        if (patientId > 0) {
+            const urlPatient = window.location.origin + "/santeapp/Patient?id=" + patientId;
+            const qr = qrcode(0, "M");
+            qr.addData(urlPatient);
+            qr.make();
+            const qr1 = document.getElementById("qr").innerHTML = qr.createImgTag(6, 12, "QR code");
+            document.getElementById("qrUrl").textContent = qr1;
+        }
     </script>
 </body>
 </html>
