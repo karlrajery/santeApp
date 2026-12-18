@@ -16,7 +16,6 @@ import java.util.List;
 
 import model.Specialite;
 import model.Medecin;
-import model.Patient;
 import model.Consultation;
 import model.FiltreMedecin;
 

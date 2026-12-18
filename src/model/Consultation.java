@@ -32,7 +32,7 @@ public class Consultation {
         this.id = id;
     }
     public double getTemperatures() {
-        return temperatures;
+        return this.temperatures;
     }
     public void setTemperatures(double temperatures) {
         this.temperatures = temperatures;
